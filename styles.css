@@ -1,0 +1,458 @@
+/**
+ * YTMusic Enhancer - Styles
+ * YouTube Musicのダークテーマに合わせたモダンなデザイン
+ */
+
+/* ============================
+   ツールバー本体
+   ============================ */
+
+#ytme-toolbar {
+  --ytme-bg: rgba(24, 24, 24, 0.92);
+  --ytme-bg-hover: rgba(255, 255, 255, 0.08);
+  --ytme-bg-active: rgba(255, 70, 70, 0.2);
+  --ytme-border: rgba(255, 255, 255, 0.08);
+  --ytme-text: rgba(255, 255, 255, 0.88);
+  --ytme-text-secondary: rgba(255, 255, 255, 0.55);
+  --ytme-accent: #ff4e45;
+  --ytme-accent-glow: rgba(255, 78, 69, 0.3);
+  --ytme-radius: 12px;
+  --ytme-radius-sm: 8px;
+  --ytme-transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 10px 16px;
+  margin: 0 0 4px;
+  background: var(--ytme-bg);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid var(--ytme-border);
+  font-family: 'Google Sans', 'Roboto', 'Noto Sans JP', sans-serif;
+  animation: ytme-slideDown 0.35s var(--ytme-transition);
+}
+
+@keyframes ytme-slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 折りたたみ状態 */
+#ytme-toolbar.ytme-collapsed .ytme-toolbar-section {
+  display: none;
+}
+
+#ytme-toolbar.ytme-collapsed {
+  padding: 6px 16px;
+}
+
+#ytme-toolbar.ytme-collapsed .ytme-collapse-btn svg {
+  transform: rotate(180deg);
+}
+
+/* ============================
+   ツールバー内部レイアウト
+   ============================ */
+
+.ytme-toolbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.ytme-toolbar-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ytme-toolbar-section:last-of-type {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* ============================
+   ラベル
+   ============================ */
+
+.ytme-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ytme-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.ytme-icon {
+  opacity: 0.6;
+}
+
+/* ============================
+   ボタングループ
+   ============================ */
+
+.ytme-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--ytme-radius-sm);
+  padding: 3px;
+  border: 1px solid var(--ytme-border);
+}
+
+/* ============================
+   ソートボタン
+   ============================ */
+
+.ytme-sort-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ytme-text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--ytme-transition);
+  white-space: nowrap;
+  min-height: 28px;
+}
+
+.ytme-sort-btn:hover {
+  background: var(--ytme-bg-hover);
+  color: var(--ytme-text);
+}
+
+.ytme-sort-btn.ytme-active {
+  background: var(--ytme-bg-active);
+  color: var(--ytme-accent);
+  box-shadow: 0 0 12px var(--ytme-accent-glow);
+}
+
+.ytme-sort-btn svg {
+  flex-shrink: 0;
+}
+
+/* ============================
+   方向切り替えボタン
+   ============================ */
+
+.ytme-direction-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ytme-border);
+  border-radius: var(--ytme-radius-sm);
+  background: transparent;
+  color: var(--ytme-text-secondary);
+  cursor: pointer;
+  transition: all var(--ytme-transition);
+}
+
+.ytme-direction-btn:hover {
+  background: var(--ytme-bg-hover);
+  color: var(--ytme-text);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.ytme-direction-btn svg {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================
+   検索バー
+   ============================ */
+
+.ytme-search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ytme-border);
+  border-radius: var(--ytme-radius);
+  padding: 0 10px;
+  height: 34px;
+  flex: 1;
+  min-width: 0;
+  transition: all var(--ytme-transition);
+}
+
+.ytme-search-wrapper:focus-within {
+  border-color: var(--ytme-accent);
+  box-shadow: 0 0 0 2px var(--ytme-accent-glow);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ytme-search-icon {
+  flex-shrink: 0;
+  color: var(--ytme-text-secondary);
+  transition: color var(--ytme-transition);
+}
+
+.ytme-search-wrapper:focus-within .ytme-search-icon {
+  color: var(--ytme-accent);
+}
+
+#ytme-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ytme-text);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+
+#ytme-search-input::placeholder {
+  color: var(--ytme-text-secondary);
+  font-size: 12px;
+}
+
+/* ============================
+   フィルターカウント
+   ============================ */
+
+#ytme-filter-count {
+  display: none;
+  font-size: 11px;
+  color: var(--ytme-accent);
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--ytme-bg-active);
+  padding: 2px 8px;
+  border-radius: 10px;
+  letter-spacing: 0.3px;
+}
+
+/* ============================
+   クリアボタン
+   ============================ */
+
+.ytme-clear-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ytme-text-secondary);
+  cursor: pointer;
+  transition: all var(--ytme-transition);
+  flex-shrink: 0;
+}
+
+.ytme-clear-btn:hover {
+  background: rgba(255, 78, 69, 0.3);
+  color: var(--ytme-accent);
+}
+
+/* ============================
+   折りたたみボタン
+   ============================ */
+
+.ytme-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ytme-text-secondary);
+  cursor: pointer;
+  transition: all var(--ytme-transition);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.ytme-collapse-btn:hover {
+  background: var(--ytme-bg-hover);
+  color: var(--ytme-text);
+}
+
+.ytme-collapse-btn svg {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================
+   ソート中のアニメーション
+   ============================ */
+
+ytmusic-responsive-list-item-renderer {
+  transition: opacity 0.15s ease;
+}
+
+/* ============================
+   レスポンシブ対応
+   ============================ */
+
+@media (max-width: 700px) {
+  #ytme-toolbar {
+    padding: 8px 12px;
+  }
+
+  .ytme-toolbar-inner {
+    gap: 8px;
+  }
+
+  .ytme-sort-btn span {
+    font-size: 11px;
+  }
+
+  .ytme-label {
+    display: none;
+  }
+}
+
+/* ============================
+   統計モーダル
+   ============================ */
+
+.ytme-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.ytme-modal-overlay.visible {
+  opacity: 1;
+}
+
+.ytme-modal {
+  background: #1f1f1f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  transform: scale(0.95);
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+  color: #fff;
+}
+
+.ytme-modal-overlay.visible .ytme-modal {
+  transform: scale(1);
+}
+
+.ytme-modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ytme-modal-title {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.ytme-modal-close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.ytme-modal-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.ytme-modal-content {
+  overflow-y: auto;
+  padding: 0;
+}
+
+.ytme-stat-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ytme-stat-row:last-child {
+  border-bottom: none;
+}
+
+.ytme-stat-rank {
+  width: 30px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ytme-stat-name {
+  flex: 1;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 12px;
+}
+
+.ytme-stat-count {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ytme-accent);
+}
+
+.ytme-stat-bar-container {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  margin-top: 4px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.ytme-stat-bar {
+  height: 100%;
+  background: var(--ytme-accent);
+  border-radius: 2px;
+}
+

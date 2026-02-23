@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "YTMusic Enhancer",
+  "version": "1.0.0",
+  "description": "YouTube Musicのプレイリストを便利にする拡張機能 - ソート、検索フィルター、UIエンハンスメント",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://music.youtube.com/*"
+      ],
+      "js": [
+        "selectors.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
